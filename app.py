@@ -4,10 +4,14 @@ import joblib
 import pandas as pd
 import plotly.graph_objects as go
 
-# Load model + scaler + features
-model = joblib.load("purchase_model.pkl")
-scaler = joblib.load("scaler.pkl")
-feature_names = joblib.load("feature_names.pkl")
+df = pd.read_csv("ecommerce_dataset.csv")
+
+target = "Purchase"
+X = df.drop(columns=[target])
+y = df[target]
+
+model = RandomForestClassifier(n_estimators=100, random_state=42)
+model.fit(X, y)
 
 st.set_page_config(page_title="Purchase Propensity Model", layout="centered")
 
